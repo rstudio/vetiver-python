@@ -74,7 +74,7 @@ jobs:
       - name: Run Connect integration tests
         uses: posit-dev/with-connect@0783dabdd24e360e985a4588ce1239c3dc31c542
         with:
-          license: ${{ secrets.RSC_LICENSE }}
+          license: ${{ secrets.CONNECT_LICENSE_TESTING }}
           # Plain freeze (unlike the Makefile/weekly jobs, which filter): here
           # vetiver is installed from git+...@<sha>, so the freeze yields an
           # installable git URL and Connect deploys THIS PR's vetiver. Filtering

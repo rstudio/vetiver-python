@@ -117,7 +117,7 @@ jobs:
       - name: Run Connect integration tests
         uses: posit-dev/with-connect@0783dabdd24e360e985a4588ce1239c3dc31c542
         with:
-          license: ${{ secrets.RSC_LICENSE }}
+          license: ${{ secrets.CONNECT_LICENSE_TESTING }}
           command: |
             pip freeze | grep -v '^vetiver' | grep -v '^-e ' > requirements.txt
             echo 'vetiver' >> requirements.txt
@@ -161,7 +161,7 @@ jobs:
       - name: Run Connect integration tests
         uses: posit-dev/with-connect@0783dabdd24e360e985a4588ce1239c3dc31c542
         with:
-          license: ${{ secrets.RSC_LICENSE }}
+          license: ${{ secrets.CONNECT_LICENSE_TESTING }}
           command: |
             pip freeze | grep -v '^vetiver' | grep -v '^-e ' > requirements.txt
             echo 'vetiver' >> requirements.txt
