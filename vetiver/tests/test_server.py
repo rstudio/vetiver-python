@@ -44,8 +44,7 @@ def complex_prototype_client():
     model = mock.get_mock_model().fit(X, y)
     v = VetiverModel(
         model=model,
-        # move to model_construct for pydantic 3
-        prototype_data=CustomPrototype.construct(),
+        prototype_data=CustomPrototype.model_construct(),
         model_name="my_model",
         versioned=None,
         description="A regression model for testing purposes",
@@ -112,8 +111,8 @@ def test_get_prototype(client, model):
     }
 
     assert (
-        model.prototype.construct().dict()
-        == vetiver_create_prototype(response.json()).construct().dict()
+        model.prototype.model_construct().model_dump()
+        == vetiver_create_prototype(response.json()).model_construct().model_dump()
     )
 
 

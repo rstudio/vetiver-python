@@ -41,32 +41,21 @@ def test_vetiver_model_array_prototype():
         description=None,
         metadata=None,
     )
-    try:
-        json_schema = v.prototype.model_json_schema()
-        expected = {
-            "properties": {
-                "0": {"example": 96, "title": "0", "type": "integer"},
-                "1": {"example": 11, "title": "1", "type": "integer"},
-                "2": {"example": 33, "title": "2", "type": "integer"},
-            },
-            "required": ["0", "1", "2"],
-            "title": "prototype",
-            "type": "object",
-        }
-    except AttributeError:  # pydantic v1
-        json_schema = v.prototype.schema_json()
-        expected = '{\
-"title": "prototype", \
-"type": "object", \
-"properties": {"0": {"title": "0", "example": 96, "type": "integer"}, \
-"1": {"title": "1", "example": 11, "type": "integer"}, \
-"2": {"title": "2", "example": 33, "type": "integer"}}, \
-"required": ["0", "1", "2"]}'
+    json_schema = v.prototype.model_json_schema()
+    expected = {
+        "properties": {
+            "0": {"example": 96, "title": "0", "type": "integer"},
+            "1": {"example": 11, "title": "1", "type": "integer"},
+            "2": {"example": 33, "title": "2", "type": "integer"},
+        },
+        "required": ["0", "1", "2"],
+        "title": "prototype",
+        "type": "object",
+    }
 
     assert v.model == model
     assert issubclass(v.prototype, vetiver.Prototype)
-    # change to model_construct for pydantic v3
-    assert isinstance(v.prototype.construct(), pydantic.BaseModel)
+    assert isinstance(v.prototype.model_construct(), pydantic.BaseModel)
     assert json_schema == expected
 
 
@@ -82,37 +71,23 @@ def test_vetiver_model_dict_like_prototype(prototype_data):
     )
 
     assert v.model == model
-    # change to model_construct for pydantic v3
-    assert isinstance(v.prototype.construct(), pydantic.BaseModel)
+    assert isinstance(v.prototype.model_construct(), pydantic.BaseModel)
 
-    try:
-        json_schema = v.prototype.model_json_schema()
-        expected = {
-            "properties": {
-                "B": {"example": 96, "title": "B", "type": "integer"},
-                "C": {"example": 11, "title": "C", "type": "integer"},
-                "D": {"example": 33, "title": "D", "type": "integer"},
-            },
-            "required": ["B", "C", "D"],
-            "title": "prototype",
-            "type": "object",
-        }
-    except AttributeError:  # pydantic v1
-        json_schema = v.prototype.schema_json()
-        expected = '{\
-"title": "prototype", \
-"type": "object", \
-"properties": {"B": {"title": "B", "example": 96, "type": "integer"}, \
-"C": {"title": "C", "example": 11, "type": "integer"}, \
-"D": {"title": "D", "example": 33, "type": "integer"}}, \
-"required": ["B", "C", "D"]}'
+    json_schema = v.prototype.model_json_schema()
+    expected = {
+        "properties": {
+            "B": {"example": 96, "title": "B", "type": "integer"},
+            "C": {"example": 11, "title": "C", "type": "integer"},
+            "D": {"example": 33, "title": "D", "type": "integer"},
+        },
+        "required": ["B", "C", "D"],
+        "title": "prototype",
+        "type": "object",
+    }
 
     assert json_schema == expected
 
 
-@pytest.mark.skipif(
-    pydantic.__version__.startswith("1"), reason="only run for pydantic v2"
-)
 @pytest.mark.parametrize(
     "prototype_data,expected",
     [
@@ -141,7 +116,7 @@ def test_falsy_prototypes(prototype_data, expected):
         metadata=None,
     )
 
-    assert isinstance(v.prototype.construct(), pydantic.BaseModel)
+    assert isinstance(v.prototype.model_construct(), pydantic.BaseModel)
     assert v.prototype.model_json_schema() == expected
 
 
@@ -178,8 +153,7 @@ def test_vetiver_model_from_pin():
 
     assert isinstance(v2, VetiverModel)
     assert isinstance(v2.model, sklearn.base.BaseEstimator)
-    # change to model_construct for pydantic v3
-    assert isinstance(v2.prototype.construct(), pydantic.BaseModel)
+    assert isinstance(v2.prototype.model_construct(), pydantic.BaseModel)
     assert v2.metadata.user == {"test": 123}
     assert v2.metadata.version is not None
     assert v2.metadata.required_pkgs == ["scikit-learn"]
@@ -214,8 +188,7 @@ def test_vetiver_model_from_pin_user_metadata():
 
     assert isinstance(v2, VetiverModel)
     assert isinstance(v2.model, sklearn.base.BaseEstimator)
-    # change to model_construct for pydantic v3
-    assert isinstance(v2.prototype.construct(), pydantic.BaseModel)
+    assert isinstance(v2.prototype.model_construct(), pydantic.BaseModel)
     assert v2.metadata.user == custom_meta
     assert v2.metadata.version is not None
     assert v2.metadata.required_pkgs == loaded_pkgs
