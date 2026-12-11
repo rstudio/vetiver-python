@@ -407,7 +407,7 @@ def predict(endpoint, data: Union[dict, pd.DataFrame, pd.Series], **kw) -> pd.Da
     except Exception as e:
         raise requests.exceptions.HTTPError(
             f"Could not obtain data from endpoint with error: {e}"
-        )
+        ) from e
 
     response_frame = response_to_frame(response)
 

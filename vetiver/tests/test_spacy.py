@@ -3,7 +3,7 @@ import sys
 
 spacy = pytest.importorskip("spacy", reason="spacy library not installed")
 pytestmark = pytest.mark.skipif(
-    sys.version_info > (3, 12), reason="spacy requires python < 3.13"
+    sys.version_info >= (3, 13), reason="spacy requires python < 3.13"
 )
 
 import numpy as np  # noqa
