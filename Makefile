@@ -60,4 +60,3 @@ release: dist
 
 typecheck:
 	pyright
-
