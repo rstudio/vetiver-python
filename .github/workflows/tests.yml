@@ -32,14 +32,18 @@ jobs:
             python-version: "3.15"
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install uv and Python
         uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install OpenMP (needed by xgboost on macOS)
         if: runner.os == 'macOS'
-        run: brew install libomp
+        # torch, scikit-learn and xgboost each load their own libomp on macOS;
+        # multithreaded OpenMP across those copies segfaults in xgboost.
+        run: |
+          brew install libomp
+          echo "OMP_NUM_THREADS=1" >> "$GITHUB_ENV"
       - name: Install dependencies
         run: |
           uv pip install --upgrade pip
@@ -55,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ !github.event.pull_request.head.repo.fork }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install uv and Python
         uses: astral-sh/setup-uv@v5
         with:
@@ -87,7 +91,7 @@ jobs:
     name: "Test Docker"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install uv and Python
         uses: astral-sh/setup-uv@v5
         with:
@@ -113,7 +117,7 @@ jobs:
     name: "Test no exra ml frameworks"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install uv and Python
         uses: astral-sh/setup-uv@v5
         with:
@@ -131,7 +135,7 @@ jobs:
     name: "Test pydantic v1"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -151,7 +155,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install uv and Python
         uses: astral-sh/setup-uv@v5
@@ -173,7 +177,7 @@ jobs:
     if: github.event_name == 'release'
     needs: [test-no-extras, tests, test-connect]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install uv and Python
         uses: astral-sh/setup-uv@v5
         with:
