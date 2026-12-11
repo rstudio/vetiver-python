@@ -23,9 +23,7 @@ def test_write_app(vetiver_model_creation):
             by="created", ascending=False
         )
         version = version.version[0]
-        assert (
-            contents
-            == f"""from vetiver import VetiverModel
+        assert contents == f"""from vetiver import VetiverModel
 from dotenv import load_dotenv, find_dotenv
 import vetiver
 import pins
@@ -38,4 +36,3 @@ v = VetiverModel.from_pin(b, 'model', version = {repr(version)})
 vetiver_api = vetiver.VetiverAPI(v)
 api = vetiver_api.app
 """
-        )

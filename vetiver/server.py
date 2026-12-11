@@ -7,7 +7,6 @@ from typing import Callable, List, Union
 from urllib.parse import urljoin
 from warnings import warn
 
-import httpx
 import pandas as pd
 import requests
 import uvicorn
@@ -240,19 +239,15 @@ class VetiverAPI:
 
         if not isinstance(endpoint_fx, Callable):
             if endpoint_fx not in ["predict", "predict_proba", "predict_log_proba"]:
-                raise ValueError(
-                    f"""
+                raise ValueError(f"""
                     Prediction type {endpoint_fx} not available.
                     Available prediction types: {SklearnPredictionTypes}
-                    """
-                )
+                    """)
             if not isinstance(self.model.handler_predict.__self__, SKLearnHandler):
-                raise ValueError(
-                    """
+                raise ValueError("""
                     The 'endpoint_fx' parameter can only be a
                     string when using scikit-learn models.
-                    """
-                )
+                    """)
             self.vetiver_post(
                 self.model.handler_predict,
                 endpoint_fx,
@@ -405,11 +400,11 @@ def predict(endpoint, data: Union[dict, pd.DataFrame, pd.Series], **kw) -> pd.Da
     else:
         response = requester.post(endpoint, json=data, **kw)
 
+    if response.status_code == 422:
+        raise TypeError(re.sub(r"\n", ": ", response.text))
     try:
         response.raise_for_status()
-    except (requests.exceptions.HTTPError, httpx.HTTPStatusError) as e:
-        if response.status_code == 422:
-            raise TypeError(re.sub(r"\n", ": ", response.text))
+    except Exception as e:
         raise requests.exceptions.HTTPError(
             f"Could not obtain data from endpoint with error: {e}"
         )

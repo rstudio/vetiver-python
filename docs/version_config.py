@@ -1,4 +1,4 @@
-from importlib_metadata import version as _version
+from importlib.metadata import version as _version
 
 v = f"""VERSION={_version('vetiver')}"""
 
