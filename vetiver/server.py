@@ -1,4 +1,3 @@
-import json
 import logging
 import re
 import webbrowser
@@ -138,15 +137,7 @@ class VetiverAPI:
 
             @app.get("/prototype")
             async def get_prototype():
-                # to handle pydantic<2 and >=2
-                prototype_schema = getattr(
-                    self.model.prototype,
-                    "model_json_schema",
-                    self.model.prototype.schema_json,
-                )()
-                # pydantic<2 returns a string, need to handle to json format
-                if isinstance(prototype_schema, str):
-                    prototype_schema = json.loads(prototype_schema)
+                prototype_schema = self.model.prototype.model_json_schema()
                 for key, value in prototype_schema["properties"].items():
                     value.pop("title", None)
                 return prototype_schema
