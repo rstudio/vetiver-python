@@ -72,7 +72,7 @@ class VetiverModel:
         versioned=None,
         description: str = None,
         metadata: dict = None,
-        **kwargs
+        **kwargs,
     ):
         if "ptype_data" in kwargs:
             prototype_data = kwargs.pop("ptype_data")

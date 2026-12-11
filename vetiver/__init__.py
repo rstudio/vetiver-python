@@ -1,7 +1,6 @@
 """vetiver - Python parallel to R vetiver package"""
 
-# Change to import.metadata when minimum python>=3.8
-from importlib_metadata import version as _version
+from importlib.metadata import version as _version
 
 from .prototype import (  # noqa
     vetiver_create_prototype,  # noqa

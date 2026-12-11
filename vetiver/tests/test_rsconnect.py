@@ -21,7 +21,9 @@ pytestmark = pytest.mark.rsc_test  # noqa
 
 def _require_connect():
     if not RSC_SERVER_URL or not RSC_API_KEY:
-        pytest.skip("CONNECT_SERVER and CONNECT_API_KEY must be set (run via with-connect)")
+        pytest.skip(
+            "CONNECT_SERVER and CONNECT_API_KEY must be set (run via with-connect)"
+        )
 
 
 def _api():
