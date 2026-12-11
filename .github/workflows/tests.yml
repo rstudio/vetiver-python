@@ -49,7 +49,7 @@ jobs:
         run: |
           pytest -m 'not rsc_test and not docker' --cov --cov-report xml
       - name: Upload coverage
-        uses: codecov/codecov-action@v2
+        uses: codecov/codecov-action@v7
 
   test-connect:
     name: "Test Posit Connect"
