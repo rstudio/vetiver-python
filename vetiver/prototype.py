@@ -99,30 +99,26 @@ def _(data: pd.DataFrame):
     ```
 
     ```{python}
-    prototype()
     prototype(x=1, y=4)
     ```
 
     The data prototype created for the dataframe is equivalent to:
 
     ```{python}
+    from pydantic import ConfigDict, Field
+
     class another_prototype(BaseModel):
-        class Config:
-            title = 'prototype'
-            x: int = 1
-            y: int = 4
+        model_config = ConfigDict(title='prototype')
+        x: int = Field(..., json_schema_extra={'example': 1})
+        y: int = Field(..., json_schema_extra={'example': 4})
     ```
 
     ```{python}
-    another_prototype()
+    another_prototype(x=1, y=4)
     ```
 
-    ```{python}
-    another_prototype() == prototype()
-    ```
-
-    Changing the title using `class Config` ensures that the
-    also json/schemas match.
+    Setting the title with `model_config` ensures that the
+    json schemas also match.
 
     ```{python}
     another_prototype.model_json_schema() == prototype.model_json_schema()

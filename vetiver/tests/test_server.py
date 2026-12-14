@@ -111,8 +111,8 @@ def test_get_prototype(client, model):
     }
 
     assert (
-        model.prototype.model_construct().model_dump()
-        == vetiver_create_prototype(response.json()).model_construct().model_dump()
+        model.prototype.model_json_schema()
+        == vetiver_create_prototype(response.json()).model_json_schema()
     )
 
 
