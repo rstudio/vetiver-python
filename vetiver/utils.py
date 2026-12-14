@@ -57,10 +57,7 @@ def get_workbench_path(port):
 
 
 def serialize_prototype(prototype):
-    try:
-        schema = prototype.model_json_schema().get("properties")
-    except AttributeError:  # pydantic v1
-        schema = json.loads(prototype.schema_json()).get("properties")
+    schema = prototype.model_json_schema().get("properties")
 
     serialized_schema = dict()
     for key, value in schema.items():

@@ -99,33 +99,29 @@ def _(data: pd.DataFrame):
     ```
 
     ```{python}
-    prototype()
     prototype(x=1, y=4)
     ```
 
     The data prototype created for the dataframe is equivalent to:
 
     ```{python}
+    from pydantic import ConfigDict, Field
+
     class another_prototype(BaseModel):
-        class Config:
-            title = 'prototype'
-            x: int = 1
-            y: int = 4
+        model_config = ConfigDict(title='prototype')
+        x: int = Field(..., json_schema_extra={'example': 1})
+        y: int = Field(..., json_schema_extra={'example': 4})
     ```
 
     ```{python}
-    another_prototype()
+    another_prototype(x=1, y=4)
     ```
 
-    ```{python}
-    another_prototype() == prototype()
-    ```
-
-    Changing the title using `class Config` ensures that the
-    also json/schemas match.
+    Setting the title with `model_config` ensures that the
+    json schemas also match.
 
     ```{python}
-    another_prototype.schema() == prototype.schema()
+    another_prototype.model_json_schema() == prototype.model_json_schema()
     ```
     """
     dict_data = _to_field(data.iloc[0, :].to_dict())
@@ -170,7 +166,10 @@ def _(data: np.ndarray):
     # if its a numpy type, we have to take the Python type due to Pydantic
 
     dict_data = {
-        f"{key}": (type(value.item()), Field(..., example=_item(value)))
+        f"{key}": (
+            type(value.item()),
+            Field(..., json_schema_extra={"example": _item(value)}),
+        )
         for key, value in dict_data.items()
     }
     prototype = create_prototype(**dict_data)
@@ -198,7 +197,7 @@ def _(data: dict):
                     {
                         key: (
                             type(value["example"]),
-                            Field(..., example=value["example"]),
+                            Field(..., json_schema_extra={"example": value["example"]}),
                         )
                     }
                 )
@@ -242,5 +241,8 @@ def _(data: NoneType):
 def _to_field(data):
     basemodel_input = dict()
     for key, value in data.items():
-        basemodel_input[key] = (type(value), Field(..., example=value))
+        basemodel_input[key] = (
+            type(value),
+            Field(..., json_schema_extra={"example": value}),
+        )
     return basemodel_input
