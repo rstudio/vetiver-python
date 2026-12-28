@@ -52,11 +52,38 @@ def test_warning_if_no_protocol(create_vetiver_model):
 
 
 @pytest.mark.parametrize(
+    "prot,expected",
+    [
+        ("rsc", ["rsconnect-python"]),
+        ("file", []),
+        (("file", "local"), []),
+        (["s3", "s3a"], ["s3fs"]),
+        (("s3", "s3a"), ["s3fs"]),
+        ("s3", ["s3fs"]),
+        ("abfs", ["adlfs"]),
+        (("abfs", "az"), ["adlfs"]),
+        (("gcs", "gs"), ["gcsfs"]),
+        (("gs", "gcs"), ["gcsfs"]),
+        ("gs", ["gcsfs"]),
+        ("gcs", ["gcsfs"]),
+    ],
+)
+def test_get_board_pkgs_protocols(prot, expected):
+    board = pins.board_temp(allow_pickle_read=True)
+    board.fs.protocol = prot
+
+    assert vetiver.get_board_pkgs(board) == expected
+
+
+@pytest.mark.parametrize(
     "prot,output",
     [
         (["s3", "s3a"], "s3fs"),
+        (("s3", "s3a"), "s3fs"),
         ("abfs", "adlfs"),
+        (("abfs", "az"), "adlfs"),
         (("gcs", "gs"), "gcsfs"),
+        (("gs", "gcs"), "gcsfs"),
     ],
 )
 def test_get_board_pkgs(prot, output, create_vetiver_model):

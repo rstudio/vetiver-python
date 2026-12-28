@@ -62,16 +62,17 @@ def get_board_pkgs(board) -> list[str]:
     list[str]
     """
     prot = board.fs.protocol
+    protocols = {prot} if isinstance(prot, str) else set(prot)
 
-    if prot == "rsc":
+    if "rsc" in protocols:
         return ["rsconnect-python"]
-    elif prot == "file":
+    elif "file" in protocols:
         return []
-    elif prot == ["s3", "s3a"]:
+    elif protocols & {"s3", "s3a"}:
         return ["s3fs"]
-    elif prot == "abfs":
+    elif protocols & {"abfs", "az"}:
         return ["adlfs"]
-    elif prot == ("gcs", "gs"):
+    elif protocols & {"gcs", "gs"}:
         return ["gcsfs"]
     else:
         warnings.warn(
